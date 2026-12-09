@@ -1,4 +1,4 @@
-import { isoWeekNumber, nextDays, whoEmpties } from './dishwasher.js';
+import { isoWeekNumber, msUntilNextMidnight, nextDays, sameCalendarDay, whoEmpties } from './dishwasher.js';
 
 const WEEKDAYS = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
 const MONTHS = [
@@ -36,8 +36,11 @@ function personClass(name) {
   return name === 'Magnus' ? 'person-magnus' : 'person-malthe';
 }
 
-function render() {
-  const today = new Date();
+let shownOn = null;
+
+function render(now = new Date()) {
+  shownOn = now;
+  const today = now;
   const name = whoEmpties(today);
   const week = isoWeekNumber(today);
 
@@ -74,4 +77,28 @@ function render() {
   }
 }
 
+function refreshIfNewDay() {
+  const now = new Date();
+  if (!shownOn || !sameCalendarDay(shownOn, now)) {
+    render(now);
+  }
+}
+
+// Et sekund efter lokal midnat, så timeren ikke rammer lige før dagen skifter.
+function scheduleMidnightRefresh() {
+  const delay = msUntilNextMidnight(new Date()) + 1000;
+  setTimeout(() => {
+    render();
+    scheduleMidnightRefresh();
+  }, delay);
+}
+
+// En fane i baggrunden kan sove hen over midnat. Tjek datoen når den vises igen.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    refreshIfNewDay();
+  }
+});
+
 render();
+scheduleMidnightRefresh();

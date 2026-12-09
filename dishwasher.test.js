@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { isoWeekNumber, nextDays, whoEmpties } from './dishwasher.js';
+import { isoWeekNumber, msUntilNextMidnight, nextDays, sameCalendarDay, whoEmpties } from './dishwasher.js';
 
 function expectDays(cases) {
   for (const [year, month, day, name] of cases) {
@@ -112,4 +112,25 @@ test('de næste 7 dage starter i morgen og bruger samme regel', () => {
   for (const day of days) {
     assert.equal(day.name, whoEmpties(day.date));
   }
+});
+
+test('samme kalenderdag ignorerer klokken', () => {
+  assert.equal(
+    sameCalendarDay(new Date(2026, 11, 9, 0, 1), new Date(2026, 11, 9, 23, 59)),
+    true,
+  );
+  assert.equal(
+    sameCalendarDay(new Date(2026, 11, 9, 23, 59), new Date(2026, 11, 10, 0, 0)),
+    false,
+  );
+});
+
+test('ventetid til næste midnat er resten af døgnet', () => {
+  const evening = new Date(2026, 11, 9, 22, 30, 0, 0);
+  const stamp = evening.getTime();
+  assert.equal(msUntilNextMidnight(evening), 90 * 60 * 1000);
+  assert.equal(evening.getTime(), stamp);
+
+  const midnight = new Date(2026, 11, 10, 0, 0, 0, 0);
+  assert.equal(msUntilNextMidnight(midnight), 24 * 60 * 60 * 1000);
 });

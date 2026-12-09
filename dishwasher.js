@@ -61,3 +61,16 @@ export function nextDays(from, count = 7) {
   }
   return days;
 }
+
+export function sameCalendarDay(a, b) {
+  return a.getFullYear() === b.getFullYear()
+    && a.getMonth() === b.getMonth()
+    && a.getDate() === b.getDate();
+}
+
+// Millisekunder til næste lokale midnat. Bruges til at tegne siden igen,
+// når kalenderdagen skifter. Næste midnat som Date håndterer også sommertid.
+export function msUntilNextMidnight(date) {
+  const nextMidnight = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
+  return Math.max(0, nextMidnight.getTime() - date.getTime());
+}

@@ -38,7 +38,7 @@ Logikken ligger i `whoEmpties(date)` i [`dishwasher.js`](dishwasher.js). `script
 | --- | --- |
 | `index.html` | Siden |
 | `style.css` | Udseende |
-| `script.js` | Sætter dato og navne ind i siden |
+| `script.js` | Sætter dato og navne ind i siden og tegner den igen, når datoen skifter |
 | `dishwasher.js` | Den rene fordelingsfunktion |
 | `dishwasher.test.js` | Automatiske tests |
 | `package.json` | Fortæller Node, at `.js`-filer er moduler. Ingen pakker skal installeres. |
@@ -62,6 +62,8 @@ python3 -m http.server
 ```
 
 Åbn derefter `http://localhost:8000`.
+
+Står siden åben hen over midnat, tegnes den igen ét sekund efter lokal midnat. En fane der har ligget i baggrunden, tjekker datoen når den bliver synlig igen, så gårsdagens vagt ikke bliver stående.
 
 ### GitHub Pages
 
