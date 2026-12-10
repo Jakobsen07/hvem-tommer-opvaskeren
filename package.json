@@ -1,8 +1,0 @@
-{
-  "name": "hvem-tommer-opvaskeren",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "test": "node --test"
-  }
-}
