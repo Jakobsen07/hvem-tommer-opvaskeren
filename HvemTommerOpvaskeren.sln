@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{BA63FA04-583E-4156-8362-FD4550AE8D88}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HvemTommerOpvaskeren", "src\HvemTommerOpvaskeren\HvemTommerOpvaskeren.csproj", "{783BD382-5286-4559-83AE-32726410B299}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4ABD878F-D01D-4F50-88A5-CAD41B281B6B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HvemTommerOpvaskeren.Tests", "tests\HvemTommerOpvaskeren.Tests\HvemTommerOpvaskeren.Tests.csproj", "{353E51C4-8325-4EBE-8284-9EDEA85FD539}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{783BD382-5286-4559-83AE-32726410B299}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{783BD382-5286-4559-83AE-32726410B299}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{783BD382-5286-4559-83AE-32726410B299}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{783BD382-5286-4559-83AE-32726410B299}.Release|Any CPU.Build.0 = Release|Any CPU
+		{353E51C4-8325-4EBE-8284-9EDEA85FD539}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{353E51C4-8325-4EBE-8284-9EDEA85FD539}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{353E51C4-8325-4EBE-8284-9EDEA85FD539}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{353E51C4-8325-4EBE-8284-9EDEA85FD539}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{783BD382-5286-4559-83AE-32726410B299} = {BA63FA04-583E-4156-8362-FD4550AE8D88}
+		{353E51C4-8325-4EBE-8284-9EDEA85FD539} = {4ABD878F-D01D-4F50-88A5-CAD41B281B6B}
+	EndGlobalSection
+EndGlobal
