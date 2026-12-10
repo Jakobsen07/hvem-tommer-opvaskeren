@@ -1,0 +1,55 @@
+# Lægger siden på GitHub Pages, når der pushes til main.
+# Ejeren skal én gang sætte Settings > Pages > Source til GitHub Actions.
+
+name: Deploy til GitHub Pages
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Hent koden
+        uses: actions/checkout@v4
+
+      - name: Opsæt .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Test
+        run: dotnet test
+
+      - name: Publish
+        run: dotnet publish src/HvemTommerOpvaskeren.Web/HvemTommerOpvaskeren.Web.csproj -c Release -o publish
+
+      - name: Gør klar til Pages
+        run: |
+          INDEX=publish/wwwroot/index.html
+          sed -i 's|<base href="/" />|<base href="/hvem-tommer-opvaskeren/" />|' "$INDEX"
+          grep -q 'href="/hvem-tommer-opvaskeren/"' "$INDEX"
+          touch publish/wwwroot/.nojekyll
+          cp "$INDEX" publish/wwwroot/404.html
+
+      - name: Upload
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish/wwwroot
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

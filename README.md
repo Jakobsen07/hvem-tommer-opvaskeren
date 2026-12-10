@@ -1,8 +1,10 @@
 # Hvem tømmer opvaskeren?
 
-Et lille C#-konsolprogram til familien: **Magnus** og **Malthe** skiftes til at tømme opvaskeren. Programmet skriver dagens dato og ugedag på dansk, hvem der har vagten i dag, og de næste 7 dage.
+En lille Blazor-side til familien: **Magnus** og **Malthe** skiftes til at tømme opvaskeren. Siden viser dagens dato og ugedag på dansk, hvem der har vagten i dag, og de næste 7 dage.
 
-Der er ingen hjemmeside og ingen database. De eneste navne i koden er de to fornavne.
+Den kører i browseren og ligger som statiske filer. Der er ingen database. De eneste navne i koden er de to fornavne.
+
+Når den er lagt op, findes den her: [https://jakobsen07.github.io/hvem-tommer-opvaskeren/](https://jakobsen07.github.io/hvem-tommer-opvaskeren/)
 
 ## Reglen
 
@@ -30,15 +32,17 @@ Eksempel, uge 1 i 2026 (ulige), mandag 29. december 2025 til søndag 4. januar:
 
 Uge 2 (lige) er byttet om, så søndag 11. januar er Malthe. Onsdag 9. december 2026 er uge 50, en lige uge, så det er Malthe.
 
-Reglen ligger i `WhoEmpties` i `src/HvemTommerOpvaskeren/Opvasker.cs`. `Program.cs` skriver kun resultatet ud. `DagVagt` er én dag og ét navn.
+Reglen ligger i `WhoEmpties` i `src/HvemTommerOpvaskeren.Core/Opvasker.cs`. Siden i `Pages/Home.razor` viser kun resultatet. Står fanen åben hen over midnat, tjekker den datoen hvert minut og skifter dag.
 
-## Sådan kører du programmet
+## Sådan kører du siden
 
 Kræver .NET 8 SDK.
 
 ```bash
-dotnet run --project src/HvemTommerOpvaskeren
+dotnet run --project src/HvemTommerOpvaskeren.Web
 ```
+
+Åbn den adresse, programmet skriver, typisk `http://localhost:5132`.
 
 ## Sådan kører du testene
 
@@ -46,14 +50,21 @@ dotnet run --project src/HvemTommerOpvaskeren
 dotnet test
 ```
 
-Testene ligger i `tests/HvemTommerOpvaskeren.Tests` og bruger xUnit. De tjekker konkrete datoer, at lige uger bytter, at to uger giver 7 dage til hver, og at de næste 7 dage følger samme regel.
+Testene ligger i `tests/HvemTommerOpvaskeren.Tests` og bruger xUnit. De tester den samme regel som siden viser: konkrete datoer, at lige uger bytter, at to uger giver 7 dage til hver, og at de næste 7 dage følger samme regel.
+
+## GitHub Pages
+
+Workflowet `.github/workflows/deploy.yml` kører, når der pushes til `main`. Det tester, udgiver Blazor-appen og lægger filerne på Pages.
+
+Første gang skal ejeren sætte **Settings > Pages > Source** til **GitHub Actions**.
 
 ## Filer
 
 | Fil | Rolle |
 | --- | --- |
 | `HvemTommerOpvaskeren.sln` | Løsningen |
-| `src/HvemTommerOpvaskeren/Program.cs` | Konsoludskriften |
-| `src/HvemTommerOpvaskeren/Opvasker.cs` | Reglen |
-| `src/HvemTommerOpvaskeren/DagVagt.cs` | En dag og et navn |
+| `src/HvemTommerOpvaskeren.Core/Opvasker.cs` | Reglen |
+| `src/HvemTommerOpvaskeren.Core/DagVagt.cs` | En dag og et navn |
+| `src/HvemTommerOpvaskeren.Web` | Blazor-siden |
 | `tests/HvemTommerOpvaskeren.Tests/OpvaskerTests.cs` | xUnit-tests |
+| `.github/workflows/deploy.yml` | Udgivelse til GitHub Pages |

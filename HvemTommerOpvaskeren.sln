@@ -3,13 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{BA63FA04-583E-4156-8362-FD4550AE8D88}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9F719391-B13E-44AC-A8BB-7D25998544B2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HvemTommerOpvaskeren", "src\HvemTommerOpvaskeren\HvemTommerOpvaskeren.csproj", "{783BD382-5286-4559-83AE-32726410B299}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HvemTommerOpvaskeren.Core", "src\HvemTommerOpvaskeren.Core\HvemTommerOpvaskeren.Core.csproj", "{3AFCF654-D85B-4B24-BD98-935B21032825}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4ABD878F-D01D-4F50-88A5-CAD41B281B6B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HvemTommerOpvaskeren.Web", "src\HvemTommerOpvaskeren.Web\HvemTommerOpvaskeren.Web.csproj", "{DB6F91E8-F020-4E46-B710-994831280557}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HvemTommerOpvaskeren.Tests", "tests\HvemTommerOpvaskeren.Tests\HvemTommerOpvaskeren.Tests.csproj", "{353E51C4-8325-4EBE-8284-9EDEA85FD539}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{93EEC114-D8CB-4E62-AEEC-61007D9E62CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HvemTommerOpvaskeren.Tests", "tests\HvemTommerOpvaskeren.Tests\HvemTommerOpvaskeren.Tests.csproj", "{8B17F9FE-DA25-4FFD-A4F1-EAFF915145E4}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,17 +22,22 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{783BD382-5286-4559-83AE-32726410B299}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{783BD382-5286-4559-83AE-32726410B299}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{783BD382-5286-4559-83AE-32726410B299}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{783BD382-5286-4559-83AE-32726410B299}.Release|Any CPU.Build.0 = Release|Any CPU
-		{353E51C4-8325-4EBE-8284-9EDEA85FD539}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{353E51C4-8325-4EBE-8284-9EDEA85FD539}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{353E51C4-8325-4EBE-8284-9EDEA85FD539}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{353E51C4-8325-4EBE-8284-9EDEA85FD539}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3AFCF654-D85B-4B24-BD98-935B21032825}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3AFCF654-D85B-4B24-BD98-935B21032825}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3AFCF654-D85B-4B24-BD98-935B21032825}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3AFCF654-D85B-4B24-BD98-935B21032825}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB6F91E8-F020-4E46-B710-994831280557}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB6F91E8-F020-4E46-B710-994831280557}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB6F91E8-F020-4E46-B710-994831280557}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB6F91E8-F020-4E46-B710-994831280557}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B17F9FE-DA25-4FFD-A4F1-EAFF915145E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B17F9FE-DA25-4FFD-A4F1-EAFF915145E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B17F9FE-DA25-4FFD-A4F1-EAFF915145E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B17F9FE-DA25-4FFD-A4F1-EAFF915145E4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{783BD382-5286-4559-83AE-32726410B299} = {BA63FA04-583E-4156-8362-FD4550AE8D88}
-		{353E51C4-8325-4EBE-8284-9EDEA85FD539} = {4ABD878F-D01D-4F50-88A5-CAD41B281B6B}
+		{3AFCF654-D85B-4B24-BD98-935B21032825} = {9F719391-B13E-44AC-A8BB-7D25998544B2}
+		{DB6F91E8-F020-4E46-B710-994831280557} = {9F719391-B13E-44AC-A8BB-7D25998544B2}
+		{8B17F9FE-DA25-4FFD-A4F1-EAFF915145E4} = {93EEC114-D8CB-4E62-AEEC-61007D9E62CC}
 	EndGlobalSection
 EndGlobal
