@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\HvemTommerOpvaskeren\HvemTommerOpvaskeren.csproj" />
+    <ProjectReference Include="..\..\src\HvemTommerOpvaskeren.Core\HvemTommerOpvaskeren.Core.csproj" />
   </ItemGroup>
 
 </Project>

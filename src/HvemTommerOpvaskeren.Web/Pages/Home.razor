@@ -1,0 +1,127 @@
+﻿@page "/"
+@using System.Globalization
+@implements IDisposable
+
+<PageTitle>Hvem tømmer opvaskeren?</PageTitle>
+
+<main class="board">
+    <header class="hero">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="8" y="6" width="48" height="52" rx="8" fill="#fffdf8" stroke="currentColor" stroke-width="3" />
+            <rect x="18" y="14" width="28" height="4" rx="2" fill="currentColor" />
+            <circle cx="32" cy="36" r="11" fill="none" stroke="currentColor" stroke-width="3" />
+        </svg>
+        <div>
+            <p class="eyebrow">Køkkenvagt</p>
+            <h1>Hvem tømmer opvaskeren?</h1>
+        </div>
+    </header>
+
+    <div class="split">
+        <section class="today @PersonKlasse(navn)" aria-live="polite">
+            <p class="weekday">@Ugedag(iDag)</p>
+            <p class="date">@LangDato(iDag)</p>
+            <p class="sentence">
+                <span class="lead">I dag tømmer</span>
+                <span class="name">@navn</span>
+                <span class="duty">opvaskeren</span>
+            </p>
+            <p class="week">Uge @uge · @(ulige ? "ulige" : "lige") uge</p>
+        </section>
+
+        <section class="ahead" aria-labelledby="ahead-title">
+            <h2 id="ahead-title">De næste 7 dage</h2>
+            <ol>
+                @foreach (var dag in naeste)
+                {
+                    <li class="day @PersonKlasse(dag.Navn)">
+                        <span class="when">
+                            <span class="when-day">@Ugedag(dag.Dato)</span>
+                            <span class="when-date">@KortDato(dag.Dato)</span>
+                        </span>
+                        <span class="who">@dag.Navn</span>
+                    </li>
+                }
+            </ol>
+        </section>
+    </div>
+
+    <section class="rule">
+        <h2>Reglen</h2>
+        <p>I en <strong>ulige</strong> uge tømmer Magnus opvaskeren mandag, onsdag, fredag og søndag. Malthe tager tirsdag, torsdag og lørdag. I en <strong>lige</strong> uge bytter de.</p>
+        <p>Over to uger får de syv dage hver, og søndag skifter dreng.</p>
+    </section>
+</main>
+
+@code {
+    static readonly CultureInfo Dansk = CultureInfo.GetCultureInfo("da-DK");
+
+    DateOnly iDag;
+    string navn = "";
+    int uge;
+    bool ulige;
+    List<DagVagt> naeste = new();
+    Timer? timer;
+
+    protected override void OnInitialized()
+    {
+        Opdater();
+
+        // Hvert minut: hvis fanen har stået åben hen over midnat, skifter vi dag.
+        timer = new Timer(_ =>
+        {
+            InvokeAsync(() =>
+            {
+                if (DateOnly.FromDateTime(DateTime.Now) != iDag)
+                {
+                    Opdater();
+                    StateHasChanged();
+                }
+            });
+        }, null, TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(1));
+    }
+
+    void Opdater()
+    {
+        iDag = DateOnly.FromDateTime(DateTime.Now);
+        navn = Opvasker.WhoEmpties(iDag);
+        uge = Opvasker.Ugenummer(iDag);
+        ulige = uge % 2 == 1;
+        naeste = Opvasker.NaesteDage(iDag);
+    }
+
+    string Ugedag(DateOnly dato)
+    {
+        return MedStort(dato.ToString("dddd", Dansk));
+    }
+
+    string LangDato(DateOnly dato)
+    {
+        return dato.ToString("d. MMMM yyyy", Dansk);
+    }
+
+    string KortDato(DateOnly dato)
+    {
+        if (dato.Year != iDag.Year)
+        {
+            return LangDato(dato);
+        }
+
+        return dato.ToString("d. MMMM", Dansk);
+    }
+
+    static string MedStort(string tekst)
+    {
+        return char.ToUpper(tekst[0], Dansk) + tekst.Substring(1);
+    }
+
+    static string PersonKlasse(string person)
+    {
+        return person == Opvasker.Magnus ? "person-magnus" : "person-malthe";
+    }
+
+    public void Dispose()
+    {
+        timer?.Dispose();
+    }
+}
